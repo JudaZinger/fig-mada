@@ -26,7 +26,8 @@ Sign in with TikTok once to authorize posting.</p>
 <footer><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></footer>
 </main>
 <script>
-const p=new URLSearchParams({client_key:"awjijsju2vnlbygg",scope:"user.info.basic,video.upload,video.publish",response_type:"code",redirect_uri:location.origin+"/fig-mada/callback.html",state:"fig"+Date.now()});
+const sb=new URLSearchParams(location.search).get("env")==="sandbox";
+const p=new URLSearchParams({client_key:sb?"sbawc5oi0uy98f4htj":"awjijsju2vnlbygg",scope:"user.info.basic,video.upload,video.publish",response_type:"code",redirect_uri:location.origin+"/fig-mada/callback.html",state:"fig"+Date.now()});
 document.getElementById("connect").href="https://www.tiktok.com/v2/auth/authorize/?"+p.toString();
 </script>
 </body>
